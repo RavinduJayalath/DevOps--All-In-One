@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crud-app
+  namespace: all-in-one
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: crud-app
+  template:
+    metadata:
+      labels:
+        app: crud-app
+    spec:
+      containers:
+        - name: crud-app
+          image: ravindu0032/node-crud:v1
+          ports:
+            - containerPort: 3000
+          env:
+            - name: DB_NAME
+              valueFrom:
+                configMapKeyRef: 
+                  name: configmap1
+                  key: DB_NAME
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: secret1
+                  key: DB_USER
+            - name: DB_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: secret1
+                  key: DB_PW
+            - name: DB_IP
+              valueFrom:
+                configMapKeyRef:
+                  name: configmap1
+                  key: DB_HOST

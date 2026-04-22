@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: configmap1
+  namespace: all-in-one
+data:
+  DB_HOST: "192.168.178.59"
+  DB_PORT: "1433"
+  DB_NAME: "nodecrud"
